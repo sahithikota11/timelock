@@ -16,9 +16,10 @@ public class Main {
 
         while (running) {
             System.out.println("\n1. Create a new capsule");
-            System.out.println("2. View all capsules");
-            System.out.println("3. Open a capsule");
-            System.out.println("4. Exit");
+System.out.println("2. View all capsules");
+System.out.println("3. Open a capsule");
+System.out.println("4. Search for a capsule");
+System.out.println("5. Exit");
             System.out.print("\nChoose an option: ");
 
             String choice = scanner.nextLine();
@@ -34,15 +35,19 @@ public class Main {
                     openCapsule();
                     break;
                 case "4":
-                    running = false;
-                    System.out.println("Thank you for using TIMELOCK!");
-                    break;
+    searchCapsules();
+    break;
+case "5":
+    running = false;
+    System.out.println("Thank you for using TIMELOCK!");
+    break;
                 default:
                     System.out.println("Invalid option. Please choose 1-4.");
             }
         }
 
         scanner.close();
+
     }
 
     private static void createCapsule() {
@@ -120,4 +125,34 @@ public class Main {
         System.out.println(capsule.getMessage());
         System.out.println("================================");
     }
+private static void searchCapsules() {
+    System.out.print("\nEnter a title or keyword to search: ");
+    String keyword = scanner.nextLine().trim().toLowerCase();
+
+    if (keyword.isEmpty()) {
+        System.out.println("Please enter something to search for.");
+        return;
+    }
+
+    List<Capsule> capsules = manager.getCapsules();
+    boolean found = false;
+
+    System.out.println("\n--- Search Results ---");
+
+    for (Capsule capsule : capsules) {
+        if (capsule.getTitle().toLowerCase().contains(keyword)) {
+            String status = capsule.isUnlocked() ? "UNLOCKED" : "LOCKED";
+
+            System.out.println("\nTitle: " + capsule.getTitle());
+            System.out.println("Unlock date: " + capsule.getUnlockDate());
+            System.out.println("Status: " + status);
+
+            found = true;
+        }
+    }
+
+    if (!found) {
+        System.out.println("No matching capsules found.");
+    }
+}
 }
