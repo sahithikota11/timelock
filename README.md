@@ -1,37 +1,45 @@
 # TIMELOCK
 
-## Project Goal
+TIMELOCK is a Java app that lets people create digital time capsules for their future selves. Users can write personal messages, give their capsules a title, and choose a date when they want to open them.
 
-TIMELOCK is a digital time capsule application where users can save personal messages for their future selves. Users can write a message, give their capsule a title, and choose a date when they want to open it.
+## The Problem
 
-The idea behind this project is that people often take pictures or write about their experiences but don't always go back and look at them. TIMELOCK gives users a better way to save their thoughts and revisit them at a later point in their lives.
+We take pictures, write notes, and save memories all the time, but we don't always go back and look at them. TIMELOCK gives people a way to save their thoughts and experiences so they can revisit them later and see what their past selves were thinking.
 
-## MVP Features
+## How It Works
 
-The first version of TIMELOCK will include:
+Users can create a capsule by giving it a title, writing a message, and picking an unlock date. Once saved, the capsule stays locked until the date arrives.
 
-- Creating a capsule with a title and personal message.
-- Saving capsules so they are still available after closing the application.
-- Choosing an unlock date for each capsule.
-- Keeping capsules locked until their unlock date.
-- Viewing all saved capsules and checking whether they are locked or unlocked.
-- Opening and reading capsules once they become available.
+All capsules are saved on the user's computer, so they don't disappear when the program is closed. Users can also view all their capsules, check which ones are locked or unlocked, search for a capsule by its title, and open messages once they're available.
 
-## Future Plans
+## System Design
 
-In the future, I would like to add:
+TIMELOCK is built using three main classes:
 
-- Adding photos to capsules.
-- Searching and filtering through older capsules.
-- Sending email reminders when capsules become available.
-- Customizing how capsules look.
+- **Main:** Displays the menu and handles what the user wants to do.
+- **Capsule:** Stores the title, message, and unlock date for each capsule. It also checks whether the capsule is ready to be opened.
+- **CapsuleManager:** Takes care of saving, loading, and searching through capsules.
 
-These features are not part of the first version, but they could make the application more interesting to use.
+## Features
+
+- Create a capsule with a title and personal message.
+- Pick a date for the capsule to unlock.
+- Save capsules so they're still there the next time the app is opened.
+- Keep capsules locked until their unlock date.
+- View all saved capsules and their current status.
+- Open and read capsules once they're unlocked.
+- Search for capsules using their titles.
 
 ## Tech Stack
 
-- Java: Main programming language used to build the application.
-- Java Time (LocalDate): Used to work with unlock dates.
-- Java NIO (Files and Path): Used to save and read capsule data.
-- Java Scanner: Used to collect input from the user.
-- Git and GitHub: Used to track changes and store the project online.
+- **Java:** Used to build the application.
+- **Java Time (`LocalDate`):** Used to keep track of unlock dates.
+- **Java NIO (`Files` and `Path`):** Used to save and load capsule data.
+- **Java Scanner:** Used to get input from the user.
+- **Git and GitHub:** Used to track changes and manage the project.
+
+TIMELOCK doesn't need any external libraries. It uses built-in Java features and requires Java 11 or later.
+
+## Future Plans
+
+I'd like to keep improving TIMELOCK by adding features like photo attachments and more customization options. This would let users make their capsules more personal and give them more ways to look back on their memories.
